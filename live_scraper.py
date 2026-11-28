@@ -23,7 +23,7 @@ from playwright.async_api import async_playwright
 
 from team_names import teams_match
 
-POLL_SECONDS = 120
+POLL_SECONDS = 60
 MAX_RUN_SECONDS = 5 * 3600 + 45 * 60   # GitHub ferma ogni job a 6 ore
 OVER_LINE = 9
 
