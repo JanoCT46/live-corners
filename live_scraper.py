@@ -38,10 +38,17 @@ LEAGUE_BASES = {
     "Serie A Brasile": "https://www.diretta.it/calcio/brasile/serie-a-betano/",
     "Bundesliga Austria": "https://www.diretta.it/calcio/austria/bundesliga/",
     "Eredivisie": "https://www.diretta.it/calcio/olanda/eredivisie/",
+    # coppe europee (percorso standard di Diretta; se non si trova ripiega sulla pagina del giorno, vedi LEAGUE_EXTRA)
+    "Champions League": "https://www.diretta.it/calcio/europa/champions-league/",
+    "Europa League": "https://www.diretta.it/calcio/europa/europa-league/",
+    "Conference League": "https://www.diretta.it/calcio/europa/conference-league/",
     "Serie C": ["https://www.diretta.it/calcio/italia/serie-c-girone-a/",
                 "https://www.diretta.it/calcio/italia/serie-c-girone-b/",
                 "https://www.diretta.it/calcio/italia/serie-c-girone-c/"],
 }
+# Ripiego per le coppe (squadre di campionati diversi, indirizzo della lega non verificato): l'elenco di tutte le partite del giorno
+LEAGUE_EXTRA = {"Champions League": ["https://www.diretta.it/"], "Europa League": ["https://www.diretta.it/"],
+                "Conference League": ["https://www.diretta.it/"]}
 # Pagine in cui cercare la partita: prima il calendario, poi la pagina della lega, poi i risultati
 LEAGUE_SUBPAGES = ["calendario/", "", "risultati/"]
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
@@ -110,7 +117,8 @@ async def find_match_url(page, match):
         return None
     if isinstance(bases, str):
         bases = [bases]
-    for base, sub in [(b, sp) for b in bases for sp in LEAGUE_SUBPAGES]:
+    pagine = [(b, sp) for b in bases for sp in LEAGUE_SUBPAGES] + [(b, "") for b in LEAGUE_EXTRA.get(match.get("league") or "", [])]
+    for base, sub in pagine:
         try:
             await page.goto(base + sub, timeout=60000)
             await accept_cookies(page)
