@@ -6,6 +6,10 @@ on:
         description: "Partite attese (JSON)"
         required: false
         default: "[]"
+      leghe:
+        description: "Leghe separate da virgola"
+        required: false
+        default: "Europa League,Conference League"
 permissions:
   contents: read
 jobs:
@@ -24,4 +28,5 @@ jobs:
       - name: Nomi su diretta.it
         env:
           LIVE_MATCHES: ${{ inputs.matches }}
+          DIAG_LEGHE: ${{ inputs.leghe }}
         run: python -u diag_coppe.py
