@@ -1,0 +1,27 @@
+name: Diagnosi coppe
+on:
+  workflow_dispatch:
+    inputs:
+      matches:
+        description: "Partite attese (JSON)"
+        required: false
+        default: "[]"
+permissions:
+  contents: read
+jobs:
+  diag:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: |
+          pip install -r requirements.txt
+          playwright install --with-deps chromium
+      - name: Nomi su diretta.it
+        env:
+          LIVE_MATCHES: ${{ inputs.matches }}
+        run: python -u diag_coppe.py
