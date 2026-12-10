@@ -43,7 +43,10 @@ EXPLICIT_TEAM_FIXES = {
     # Coppe europee: nomi API-Sports -> Diretta (verificati sulle pagine Europa League di diretta.it il 10/12)
     "Sparta Praha": "Sparta Praga", "Union St. Gilloise": "Royale Union SG", "Dinamo Zagreb": "Din. Zagabria",
     "Hapoel Beer Sheva": "H. Beer Sheva", "Lillestrom": "Lilleström", "Ferencvarosi TC": "Ferencvaros",
-    "Olympiakos Piraeus": "Olympiakos", "OFI": "OFI Crete", "Viktoria Plzen": "Plzen",
+    "Olympiakos Piraeus": "Olympiakos", "OFI": "OFI Crete", "Viktoria Plzen": "Plzen", "FK Crvena Zvezda": "Stella Rossa",
+    # Conference League (verificati su diretta.it il 10/12)
+    "Heart Of Midlothian": "Hearts", "Universitatea Craiova": "Univ. Craiova", "Inter Club d'Escaldes": "Inter Escaldes",
+    "Rīgas FS": "Riga FC", "Rigas FS": "Riga FC",
     "LA Galaxy": "Los Angeles Galaxy", "Vancouver Whitecaps FC": "Vancouver Whitecaps", "Seattle Sounders FC": "Seattle Sounders",
 }
 
